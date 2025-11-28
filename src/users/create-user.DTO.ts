@@ -10,4 +10,10 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'email est obligatoire.' })
   @IsEmail({}, { message: 'Veuillez fournir une adresse email valide.' })
   email: string;
+
+  @IsNotEmpty({ message: 'password est obligatoire.' })
+  password: string;
+
+  @IsNotEmpty({ message: 'status est obligatoire.' })
+  status: string;
 }
