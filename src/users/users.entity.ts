@@ -1,5 +1,5 @@
-import { Entity, ObjectIdColumn, ObjectId, Column } from 'typeorm';
-import { IsString, IsDate } from "class-validator";
+import { Entity, ObjectIdColumn, ObjectId, Column , CreateDateColumn, UpdateDateColumn} from 'typeorm';
+import { IsString, IsDate, IsBoolean } from "class-validator";
 import { Logger } from '@nestjs/common';
 import { BeforeInsert, AfterInsert, AfterUpdate, BeforeRemove } from 'typeorm';
 
@@ -23,6 +23,15 @@ status: string;
  @Column({ default: false })
   active: boolean;
 
+
+
+
+  @Column()
+  @IsString()
+  role: string;
+
+
+
  // --- Hooks ---
   @BeforeInsert()
   logBeforeInsert() {
@@ -43,6 +52,25 @@ status: string;
   logBeforeRemove() {
     this.logger.log(`BeforeRemove → Removing user with id: ${this.id}`);
   }
+
+
+  
+
+  
+
+
+
+
+
+  @Column()
+  @IsDate()
+  createdAt: Date;
+
+  @Column()
+  @IsDate()
+  updatedAt: Date;
+
+
 
 
 }
